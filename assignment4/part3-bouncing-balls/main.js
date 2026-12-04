@@ -1,3 +1,10 @@
+/*
+Name: Obinna Iweanoge
+File: main.js
+Date: 31 October 2026
+Draws and animates bouncing balls on a canvas, with collision detection.
+*/
+
 // setup canvas
 
 const canvas = document.querySelector("canvas");

@@ -1,3 +1,10 @@
+/*
+Name: Obinna Iweanoge
+File: main.js
+Date: 31 October 2026
+Bouncing balls with a Shape base class, an evil circle controlled with w, a, s, d and a ball counter.
+*/
+
 // set up canvas
 
 const canvas = document.querySelector("canvas");

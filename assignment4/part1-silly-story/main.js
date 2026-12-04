@@ -1,3 +1,10 @@
+/*
+Name: Obinna Iweanoge
+File: main.js
+Date: 31 October 2026
+Generates a random silly story with an optional custom name and UK or US units.
+*/
+
 // Complete variable definitions and random functions
 
 const customName = document.getElementById("custom-name");
