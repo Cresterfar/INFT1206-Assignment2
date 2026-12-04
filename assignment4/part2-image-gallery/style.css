@@ -49,6 +49,7 @@ button:focus {
   background-color: black;
 }
 
+/* Thumbnail bar */
 .thumb-bar {
   display: flex;
   gap: 2px;

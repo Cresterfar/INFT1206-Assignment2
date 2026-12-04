@@ -35,6 +35,7 @@ fieldset {
   margin-top: 20px;
 }
 
+/* Story output: hidden until the Generate button is clicked (main.js shows it) */
 p {
   margin-top: 10px;
   background: #ffc125;
