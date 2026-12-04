@@ -85,6 +85,7 @@ textarea {
   height: 200px;
 }
 
+/* Label and control sit side by side inside a separator */
 .separator {
   display: flex;
 }

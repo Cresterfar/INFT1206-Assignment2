@@ -17,6 +17,7 @@ h1 {
   text-align: center;
 }
 
+/* Large image, overlay and button */
 .full-img {
   position: relative;
   display: block;

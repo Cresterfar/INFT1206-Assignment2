@@ -34,6 +34,12 @@ for (const image of images) {
   thumbBar.appendChild(newImage);
   // Show the thumbnail at full size when it is clicked
   newImage.addEventListener("click", updateDisplayedImage);
+  // Show the thumbnail at full size when Enter is pressed on it
+  newImage.addEventListener("keydown", (e) => {
+    if (e.code === "Enter") {
+      updateDisplayedImage(e);
+    }
+  });
 }
 
 // Copy the src and alt of the activated thumbnail to the large image
@@ -41,3 +47,16 @@ function updateDisplayedImage(e) {
   displayedImage.src = e.target.src;
   displayedImage.alt = e.target.alt;
 }
+
+// Darken/Lighten button: toggles the tint on the overlay
+btn.addEventListener("click", () => {
+  if (btn.classList.contains("dark")) {
+    btn.textContent = "Lighten";
+    overlay.style.backgroundColor = "rgb(0 0 0 / 0.5)";
+    btn.classList.remove("dark");
+  } else {
+    btn.textContent = "Darken";
+    overlay.style.backgroundColor = "rgb(0 0 0 / 0)";
+    btn.classList.add("dark");
+  }
+});

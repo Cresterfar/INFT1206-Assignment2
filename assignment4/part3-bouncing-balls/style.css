@@ -20,6 +20,7 @@ body {
   height: inherit;
 }
 
+/* Heading is drawn over the canvas */
 h1 {
   font-size: 2rem;
   letter-spacing: -1px;
