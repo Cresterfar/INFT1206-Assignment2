@@ -12,13 +12,13 @@ html, body {
 }
 
 html {
-  font-size: 10px;
+  font-size: 62.5%;
   background-color: #dde;
 }
 
 body {
-  width: 80%;
-  min-width: 1024px;
+  width: 92%;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
@@ -29,7 +29,7 @@ h1, h2, h3 {
   color: #2a2a2a;
 }
 
-p, input, li, table, label {
+p, input, li, table, label, button, summary {
   font-family: Arial, sans-serif;
   color: #2a2a2a;
 }
@@ -50,7 +50,7 @@ h3 {
   font-size: 2.2rem;
 }
 
-p, li, table {
+p, li, table, label, summary {
   font-size: 1.6rem;
   line-height: 1.5;
 }
@@ -70,7 +70,7 @@ article {
 }
 
 nav {
-  height: 50px;
+  min-height: 50px;
   background-color: #fff;
   display: flex;
   padding: 1% 0;
@@ -94,7 +94,7 @@ nav a {
   display: inline-block;
   font-size: 2rem;
   text-transform: uppercase;
-  text-decoration: none;
+  text-decoration: underline;
   color: black;
 }
 
@@ -102,7 +102,6 @@ nav .search {
   flex: 1;
   display: flex;
   align-items: center;
-  height: 100%;
   padding: 0 2em;
 }
 
@@ -130,6 +129,7 @@ main {
 }
 
 article {
+  min-width: 0;
   flex: 5;
 }
 
@@ -170,10 +170,12 @@ tbody tr:nth-child(odd) {
 img, audio {
   display: block;
   margin: 0 auto;
+  max-width: 100%;
+  height: auto;
 }
 
 audio {
-  width: 500px;
+  width: min(100%, 500px);
 }
 
 /* Comments styling */
@@ -232,7 +234,8 @@ audio {
 }
 
 .comment-form input[type="submit"] {
-  width: 30%;
+  width: auto;
+  padding: 0.3rem 1.2rem;
   display: block;
   margin: 0 auto;
 }
@@ -277,4 +280,85 @@ button {
 }
 [hidden] {
   display: none !important;
+}
+
+/* Additional accessibility improvements: keyboard focus and responsive reflow. */
+* {
+  box-sizing: border-box;
+}
+a {
+  color: #064b85;
+}
+:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 3px;
+}
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  transform: translateY(-200%);
+  background: #fff;
+  color: #064b85;
+  padding: 1rem;
+  font-size: 1.6rem;
+  z-index: 10;
+}
+.skip-link:focus {
+  transform: none;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+.search input[type="search"], .comment-form input[type="text"] {
+  min-width: 0;
+  width: 100%;
+}
+button, input[type="submit"] {
+  min-height: 44px;
+  cursor: pointer;
+}
+.comment-status {
+  font-weight: bold;
+}
+@media (max-width: 850px) {
+  nav, main {
+    flex-direction: column;
+  }
+  nav ul {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  nav .search {
+    padding: 0.8rem 1rem;
+  }
+  article {
+    margin-right: 0;
+    margin-bottom: 1rem;
+  }
+}
+@media (max-width: 550px) {
+  h1 {
+    font-size: 2.8rem;
+  }
+  article, footer, .secondary {
+    padding: 1rem;
+  }
+  .comment-form .flex-pair {
+    flex-direction: column;
+    padding: 0 0 1rem;
+  }
+  .comment-form label {
+    text-align: left;
+    align-self: flex-start;
+  }
+  .comment-form input {
+    margin-left: 0;
+  }
+  .comment-container {
+    padding-left: 0;
+  }
+  .comment-container li {
+    display: block;
+  }
 }

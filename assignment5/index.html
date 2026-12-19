@@ -9,39 +9,42 @@
     Description: MDN wildlife article accessibility troubleshooting exercise.
     -->
 
-    <title>Accessibility assessment</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The trouble with Bears | Accessibility assessment</title>
     <link rel="stylesheet" href="style.css">
 
 </head>
 
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header>
       <h1>Welcome to our wildlife website</h1>
     </header>
 
     <nav aria-label="Main navigation">
       <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Our team</a></li>
-        <li><a href="#">Projects</a></li>
-        <li><a href="#">Blog</a></li>
+        <li><a href="#main-content">Home</a></li>
+        <li><a href="#author-heading">About author</a></li>
+        <li><a href="#types">Bear types</a></li>
+        <li><a href="#comments">Comments</a></li>
       </ul>
 
-      <form class="search">
+      <form class="search" role="search">
         <input type="search" name="q" aria-label="Search this website" placeholder="Search query">
         <input type="submit" value="Go!">
       </form>
     </nav>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <article>
-        <h2>The trouble with Bears</h2>
-        <p>By Evan Wild</p>
+        <h2 id="article-heading">The trouble with Bears</h2>
+        <p class="byline">By Evan Wild</p>
         <p>Tall, lumbering, angry, dangerous. The real live bears of this world are proud, independent creatures, self-serving and always on the hunt for food. Nothing like the bears you see on TV, like Baloo from renowned documentary, The Jungle Book.</p>
         <p>So what are bears really like, and why does the world's media portray them with such a skewed vision? In this article we try to answer those questions, and give you a real insight into the life of the bear.</p>
-        <h3>Types of bear</h3>
+        <h3 id="types">Types of bear</h3>
         <p>Bears come in two varieties — large and medium. You don't get small bears. If you have seen a small bear, then it was in fact probably a baby bear (cub) from another species.</p>
         <p>Bears can also be classified in terms of their habitat — both large and medium bears are just as at home in urban areas as they are in the countryside. Different habitats encourage different behaviour however, as you'll find out below. The below table also gives you some useful facts about bears.</p>
+        <div class="table-scroll" role="region" aria-label="Bear comparison table" tabindex="0">
         <table>
           <caption>Comparison of wild and urban bears: coat, size, habitat, lifespan and diet</caption>
           <thead>
@@ -73,6 +76,7 @@
             </tr>
           </tbody>
         </table>
+        </div>
 
         <h3>Habitats and Eating habits</h3>
         <p>Wild bears eat a variety of meat, fish, fruit, nuts, and other naturally growing ingredients. In general they will hunt for food themselves in woodland or rivers, but at a push they will track down their sustenance from farms or country houses. They tend to live in relative isolation, in caves, tents, or cottages.</p>
@@ -94,14 +98,14 @@
           <p>This isn't really an audio fact file about bears, but it is an audio file that you can transcribe.</p>
         </details>
 
-        <aside>
+        <aside aria-labelledby="author-heading">
 
-          <h3>About the author</h3>
+          <h3 id="author-heading">About the author</h3>
           <p>Evan Wild is an unemployed plumber from Doncaster, who has been really "in to" wildlife since childhood. He once went to Chester Zoo on holiday, but got ill after eating a doner kebab.</p>
           <p>He has never seen a bear, but once read a Daily Mail article about them, and thinks they sound cool.</p>
 
         </aside>
-        <section class="comments">
+        <section class="comments" id="comments">
           <button class="show-hide" type="button" aria-expanded="true" aria-controls="comment-wrapper" hidden>Hide comments</button>
 
           <div class="comment-wrapper" id="comment-wrapper">
@@ -124,6 +128,7 @@
 
             <h3>Comments</h3>
 
+            <p class="comment-status" role="status"></p>
             <ul class="comment-container">
 
               <li>

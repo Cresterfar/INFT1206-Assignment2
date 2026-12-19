@@ -28,6 +28,7 @@ const form = document.querySelector('.comment-form');
 const nameField = document.querySelector('#name');
 const commentField = document.querySelector('#comment');
 const list = document.querySelector('.comment-container');
+const status = document.querySelector('.comment-status');
 
 form.addEventListener('submit', function(e) {
   e.preventDefault();
@@ -38,8 +39,14 @@ function submitComment() {
   const listItem = document.createElement('li');
   const namePara = document.createElement('p');
   const commentPara = document.createElement('p');
-  const nameValue = nameField.value;
-  const commentValue = commentField.value;
+  const nameValue = nameField.value.trim();
+  const commentValue = commentField.value.trim();
+
+  if (!nameValue || !commentValue) {
+    status.textContent = "Please enter a name and a comment.";
+    (nameValue ? commentField : nameField).focus();
+    return;
+  }
 
   namePara.textContent = nameValue;
   commentPara.textContent = commentValue;
@@ -50,4 +57,6 @@ function submitComment() {
 
   nameField.value = '';
   commentField.value = '';
+  status.textContent = 'Comment added.';
+  nameField.focus();
 }
