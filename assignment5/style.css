@@ -254,3 +254,27 @@ audio {
 .comment-container li p:nth-child(2) {
   flex: 5;
 }
+
+/* Caption and header cells describe the table's data relationships. */
+caption {
+  font-weight: bold;
+  padding: 0.8rem;
+  text-align: left;
+}
+th[scope="row"] {
+  text-align: left;
+}
+summary {
+  cursor: pointer;
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+details p {
+  padding-left: 1rem;
+}
+button {
+  font-family: inherit;
+}
+[hidden] {
+  display: none !important;
+}
