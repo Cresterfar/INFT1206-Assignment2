@@ -1,3 +1,9 @@
+/*
+Name: Obinna Iweanoge
+File: main.js
+Date: 18 December 2026
+Description: Comment controls for the MDN wildlife accessibility exercise.
+*/
 // functionality for showing/hiding the comments section
 
 const showHideBtn = document.querySelector('.show-hide');
